@@ -1,0 +1,201 @@
+Lighter-Hyperliquid 套利程序 - 文件结构和说明
+===============================================
+
+【核心模块】(生产代码)
+├── arbitrage_bot.py (450+ 行)
+│   └── 套利机器人的核心逻辑
+│       • LighterClient: Lighter 交易所客户端
+│       • HyperliquidClient: Hyperliquid 交易所客户端
+│       • ArbitrageBot: 主套利机器人
+│       • 价格监控、机会检测、交易执行
+│
+├── integrated_bot.py (200+ 行)
+│   └── 完整集成版本（推荐使用）
+│       • IntegratedArbitrageBot: 集成所有模块
+│       • 配置管理、数据库、策略集成
+│       • 带性能报告的监控
+│
+├── advanced_strategies.py (320+ 行)
+│   └── 高级套利策略
+│       • AdvancedArbitrageStrategy: 手续费计算、风险管理
+│       • TriangularArbitrage: 三角套利
+│       • StatisticalArbitrage: 统计套利
+│       • DynamicPricingArbitrage: 动态定价
+│
+├── config_manager.py (180+ 行)
+│   └── 配置管理系统
+│       • ExchangeConfig: 交易所配置
+│       • SymbolConfig: 交易对配置
+│       • BotConfig: 机器人配置
+│       • ConfigManager: 配置加载/保存
+│
+├── database.py (280+ 行)
+│   └── 数据库和性能监控
+│       • TradeDatabase: SQLite 数据库管理
+│       • PerformanceMonitor: 性能指标计算
+│       • 夏普比率、最大回撤等计算
+│
+└── performance_analysis.py (250+ 行)
+    └── 性能分析工具
+        • PerformanceAnalyzer: 交易分析
+        • generate_report: 生成报告
+        • 利润因子、胜率等统计
+
+【支持模块】(辅助功能)
+├── logger_config.py (40+ 行)
+│   └── 日志配置系统
+│
+├── test_arbitrage.py (210+ 行)
+│   └── 单元测试（11 个测试）
+│       • 测试价格数据
+│       • 测试策略计算
+│       • 测试机会检测
+│       • 测试配置管理
+│
+└── examples.py (300+ 行)
+    └── 使用示例（6 个）
+        • 基础套利示例
+        • 配置管理示例
+        • 高级策略示例
+        • 数据库示例
+        • 性能分析示例
+        • 模拟套利示例
+
+【配置文件】(参数配置)
+├── .env.example
+│   └── 环境变量模板
+│       • LIGHTER_API_KEY
+│       • HYPERLIQUID_API_KEY
+│       • HYPERLIQUID_PRIVATE_KEY
+│
+├── config.json.example
+│   └── 配置文件模板
+│       • 交易所配置
+│       • 交易对配置
+│       • 风险参数
+│       • 性能参数
+│
+├── requirements.txt
+│   └── Python 依赖列表
+│       • aiohttp, asyncio, websockets
+│       • pydantic, web3
+│       • 等等
+│
+└── Makefile
+    └── 快捷命令
+        • make install: 安装依赖
+        • make setup: 完整设置
+        • make test: 运行测试
+        • make run: 运行程序
+        • make clean: 清理临时文件
+
+【脚本文件】(自动化)
+└── run.sh
+    └── 快速启动脚本
+        • 检查环境
+        • 创建虚拟环境
+        • 安装依赖
+        • 运行测试
+        • 启动程序
+
+【文档文件】(说明文档)
+├── README_ARBITRAGE.md (400+ 行)
+│   └── 详细使用文档
+│       • 功能介绍
+│       • 安装指南
+│       • 配置说明
+│       • API 获取方法
+│       • 常见问题
+│
+├── QUICK_START.md (300+ 行)
+│   └── 快速开始指南
+│       • 5 分钟快速安装
+│       • 配置示例
+│       • 常见问题
+│       • 性能优化
+│
+├── PROJECT_SUMMARY.md (200+ 行)
+│   └── 项目总结
+│       • 功能概览
+│       • 技术栈
+│       • 数据流
+│       • 类和函数说明
+│
+├── DEPLOYMENT_GUIDE.md (300+ 行)
+│   └── 部署指南（本文件）
+│       • 部署步骤
+│       • 调试方法
+│       • 运维说明
+│       • 故障排查
+│
+└── FILE_STRUCTURE.txt (本文件)
+    └── 文件结构说明
+
+【自动生成文件】(运行时创建)
+├── .env
+│   └── 环境变量（从 .env.example 复制）
+│
+├── config.json
+│   └── 配置文件（从 config.json.example 复制）
+│
+├── trades.db
+│   └── SQLite 数据库
+│       • trades 表: 交易历史
+│       • logs 表: 日志记录
+│
+└── logs/
+    ├── arbitrage_YYYYMMDD.log
+    │   └── 一般日志
+    │
+    └── arbitrage_error_YYYYMMDD.log
+        └── 错误日志
+
+【总体统计】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+代码文件总数:     6 个核心模块 + 3 个支持模块 = 9 个
+Python 代码行数:  2,000+ 行
+文档行数:         880+ 行
+配置文件数:       4 个
+脚本文件数:       1 个
+测试用例数:       11 个
+使用示例数:       6 个
+总文件数:         22 个
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【快速导航】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 快速开始:
+   1. 阅读: QUICK_START.md
+   2. 运行: bash run.sh
+
+📖 学习使用:
+   1. 阅读: README_ARBITRAGE.md
+   2. 运行: python examples.py
+   3. 查看: test_arbitrage.py
+
+🔧 部署和维护:
+   1. 阅读: DEPLOYMENT_GUIDE.md
+   2. 运行: make setup
+   3. 运行: make test
+
+💡 代码参考:
+   1. 核心逻辑: arbitrage_bot.py
+   2. 集成版本: integrated_bot.py
+   3. 高级策略: advanced_strategies.py
+
+📊 监控和分析:
+   1. 数据库: database.py
+   2. 分析: performance_analysis.py
+   3. 配置: config_manager.py
+
+⚙️ 快捷命令:
+   make install    - 安装依赖
+   make setup      - 完整设置
+   make test       - 运行测试
+   make run        - 运行程序
+   make examples   - 运行示例
+   make logs       - 查看日志
+   make clean      - 清理缓存
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

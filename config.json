@@ -1,0 +1,45 @@
+{
+  "exchanges": [
+    {
+      "name": "lighter",
+      "api_key": "${LIGHTER_API_KEY}",
+      "base_url": "https://api.lighter.ai",
+      "enabled": true
+    },
+    {
+      "name": "hyperliquid",
+      "api_key": "${HYPERLIQUID_API_KEY}",
+      "private_key": "${HYPERLIQUID_PRIVATE_KEY}",
+      "base_url": "https://api.hyperliquid.xyz",
+      "enabled": true
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "BTC",
+      "min_profit_margin": "0.01",
+      "trade_quantity": "0.1",
+      "max_position": "10",
+      "enabled": true
+    },
+    {
+      "symbol": "ETH",
+      "min_profit_margin": "0.01",
+      "trade_quantity": "1",
+      "max_position": "100",
+      "enabled": true
+    },
+    {
+      "symbol": "SOL",
+      "min_profit_margin": "0.015",
+      "trade_quantity": "10",
+      "max_position": "1000",
+      "enabled": true
+    }
+  ],
+  "check_interval": 5,
+  "max_daily_loss": "1000",
+  "slippage_tolerance": "0.001",
+  "fee_rate": "0.001",
+  "enabled": true
+}
